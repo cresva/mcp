@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cresva": {
+      "type": "http",
+      "url": "https://cresva.ai/mcp"
+    }
+  }
+}

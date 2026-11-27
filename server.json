@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.cresva/cresva",
+  "title": "Cresva",
+  "description": "Ad campaigns, profit, forecasts and product catalogue for your ecommerce brands, for AI assistants.",
+  "version": "2.5.0",
+  "websiteUrl": "https://cresva.ai",
+  "repository": {
+    "url": "https://github.com/cresva/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://cresva.ai/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cresva.ai/mcp"
+    }
+  ]
+}
