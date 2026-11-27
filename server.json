@@ -3,7 +3,7 @@
   "name": "ai.cresva/cresva",
   "title": "Cresva",
   "description": "Ad campaigns, profit, forecasts and product catalogue for your ecommerce brands, for AI assistants.",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "websiteUrl": "https://cresva.ai",
   "repository": {
     "url": "https://github.com/cresva/mcp",
@@ -13,13 +13,47 @@
     {
       "src": "https://cresva.ai/icon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://cresva.ai/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "cresva-mcp-server",
+      "version": "2.5.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CRESVA_API_KEY",
+          "description": "Bearer key from your Cresva dashboard. Needed by the ad performance tools.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CRESVA_TIMEOUT_MS",
+          "description": "Per-request timeout in milliseconds.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "15000"
+        },
+        {
+          "name": "CRESVA_API_URL",
+          "description": "API base, only for self-hosting or staging.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "https://cresva.ai/api"
+        }
+      ]
     }
   ]
 }
