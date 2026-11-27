@@ -1,5 +1,7 @@
 # Cresva MCP server
 
+[![Cresva MCP connector](https://glama.ai/mcp/connectors/ai.cresva/cresva/badges/score.svg)](https://glama.ai/mcp/connectors/ai.cresva/cresva)
+
 Cresva connects AI assistants to your ecommerce brands: ad campaigns on Meta Ads, Google Ads, TikTok Ads and Microsoft Ads, profit against net sales, stored forecasts, anomalies, budget pacing, approvals, and each brand's public product catalogue.
 
 It is a hosted, remote MCP server. There is nothing to install or run.
