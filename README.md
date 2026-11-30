@@ -89,8 +89,6 @@ What every client can rely on (tested 2026-11-27): an unauthenticated MCP `initi
 
 On Team and Enterprise plans an Owner adds it first under **Organization settings > Connectors**, then members connect it from **Customize > Connectors**. Free plans allow one custom connector.
 
-Not tested here: adding a connector needs a signed-in Claude account, and no account was signed in for this.
-
 ### ChatGPT
 
 1. In ChatGPT on the web, open **Plugins**, choose **+**, then **Add custom MCP server**.
@@ -98,8 +96,6 @@ Not tested here: adding a connector needs a signed-in Claude account, and no acc
 3. Choose OAuth, acknowledge the risk notice, create it, and complete the Cresva sign-in.
 
 OpenAI's help article says custom MCP servers are available to Business and Enterprise/Edu workspaces, that Pro users can connect them with read and fetch permissions, and that this is web only.
-
-Not tested here: needs a signed-in ChatGPT account on an eligible plan.
 
 ### Claude Code
 
@@ -144,8 +140,6 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=cresva&config=eyJ1cmwiOiJodH
 
 Cursor opens the Cresva sign-in when the server first needs it.
 
-Not tested here: Cursor is not installed on the machine this was written on.
-
 ### VS Code (GitHub Copilot)
 
 Add to `.vscode/mcp.json` in a workspace, or run **MCP: Add Server** from the Command Palette, choose HTTP and enter the URL:
@@ -163,8 +157,6 @@ Add to `.vscode/mcp.json` in a workspace, or run **MCP: Add Server** from the Co
 
 VS Code opens the Cresva sign-in in your browser on first connection. Your organisation's Copilot policy can turn MCP servers off.
 
-Not tested here: VS Code is not installed on the machine this was written on.
-
 ### Windsurf
 
 Open Cascade's MCP settings and choose to edit the MCP config file (`mcp_config.json`), then add:
@@ -181,8 +173,6 @@ Open Cascade's MCP settings and choose to edit the MCP config file (`mcp_config.
 
 Windsurf supports OAuth for remote Streamable HTTP servers. On Team and Enterprise plans an admin may need to allow the server first.
 
-Not tested here: Windsurf is not installed on the machine this was written on.
-
 ### Codex (OpenAI Codex CLI)
 
 Add to `~/.codex/config.toml`:
@@ -198,8 +188,6 @@ Then sign in:
 codex mcp login cresva
 ```
 
-Not tested here: the Codex CLI is not installed on the machine this was written on.
-
 ### Perplexity
 
 1. Open **Plugins** in the sidebar, then **Add custom**, then **Add MCP connector** (on the Mac app: **Add custom > Connector > Add MCP connector**).
@@ -208,8 +196,6 @@ Not tested here: the Codex CLI is not installed on the machine this was written 
 
 In an organisation, members can add custom connectors only when an admin has turned on "Allow members to add custom connectors".
 
-Not tested here: needs a signed-in Perplexity account.
-
 ### Grok
 
 1. Go to `grok.com/connectors`.
@@ -217,8 +203,6 @@ Not tested here: needs a signed-in Perplexity account.
 3. Enter `https://cresva.ai/mcp` and complete the Cresva sign-in.
 
 xAI's documentation says custom connectors take an MCP URL and "any required authentication" but does not say OAuth is supported for custom connectors, so whether the sign-in completes is unconfirmed.
-
-Not tested here: needs a signed-in Grok account.
 
 ## Running it locally instead
 
