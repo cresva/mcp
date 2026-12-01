@@ -1,0 +1,72 @@
+# Publishes cresva-mcp-server (package/) to npm with a provenance statement when
+# a GitHub release whose tag is v<version> is published.
+#
+# Uses npm trusted publishing (OpenID Connect): no npm token, no one-time
+# password and no repository secret. npm must list this repository and
+# workflow file as a trusted publisher for the package (npmjs.com,
+# cresva-mcp-server, Settings, Trusted Publisher: GitHub Actions, organization
+# cresva, repository mcp, workflow publish.yml). Trusted publishing needs npm
+# 11.5.1 or later, so the step below installs a pinned npm 11.
+#
+# The source in package/ is exported from the Cresva app repository by
+# cresva-mcp-server/scripts/export-public.mjs, which first builds it and checks
+# it against the live server's routes and limits (checks that need the app and
+# so cannot run here). package/SOURCE.json names the version and commit it was
+# exported from; this job refuses a tag that does not match both.
+#
+# Release: export, commit, push, then create a GitHub release whose tag is
+# v<version> (for example v2.5.2).
+#
+# Written by cresva-mcp-server/public/publish.yml in the app repository; edit it
+# there. PUNCTUATION: no em dashes in this file.
+
+name: Publish cresva-mcp-server
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    name: Publish to npm
+    if: startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # trusted publishing and provenance
+    defaults:
+      run:
+        working-directory: package
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: package/package-lock.json
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Use npm 11 (trusted publishing needs 11.5.1 or later)
+        run: npm install -g npm@11.19.0
+
+      - name: Check the tag matches package.json and SOURCE.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          S="v$(node -p "require('./SOURCE.json').version")"
+          if [ "$V" != "$TAG" ] || [ "$S" != "$TAG" ]; then
+            echo "::error::Release tag $TAG does not match package.json ($V) and SOURCE.json ($S)."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish
+        run: npm publish --provenance --access public

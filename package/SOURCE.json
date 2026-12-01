@@ -1,0 +1,10 @@
+{
+  "package": "cresva-mcp-server",
+  "version": "2.5.2",
+  "sourceCommit": "d650c19125458db5a4a70914da294cd086618155",
+  "checks": [
+    "build",
+    "check:parity",
+    "check:readme"
+  ]
+}

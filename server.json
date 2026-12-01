@@ -3,7 +3,7 @@
   "name": "ai.cresva/cresva",
   "title": "Cresva",
   "description": "Ad campaigns, profit, forecasts and product catalogue for your ecommerce brands, for AI assistants.",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "websiteUrl": "https://cresva.ai",
   "repository": {
     "url": "https://github.com/cresva/mcp",
@@ -28,7 +28,7 @@
     {
       "registryType": "npm",
       "identifier": "cresva-mcp-server",
-      "version": "2.5.1",
+      "version": "2.5.2",
       "transport": {
         "type": "stdio"
       },

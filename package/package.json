@@ -1,0 +1,65 @@
+{
+  "name": "cresva-mcp-server",
+  "version": "2.5.2",
+  "mcpName": "ai.cresva/cresva",
+  "description": "Cresva: The AI growth platform for Shopify and DTC brands. Ad performance, forecasts, profit, and your storefront as AI shopping agents see it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Cresva <hello@cresva.ai>",
+  "homepage": "https://cresva.ai/ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cresva/mcp.git",
+    "directory": "package"
+  },
+  "bugs": {
+    "url": "https://cresva.ai/help",
+    "email": "hello@cresva.ai"
+  },
+  "bin": {
+    "cresva-mcp-server": "build/index.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod 755 build/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "build",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cresva",
+    "marketing",
+    "advertising",
+    "ecommerce",
+    "roas",
+    "storefront",
+    "agent-commerce-protocol",
+    "acp",
+    "claude",
+    "cursor",
+    "ai-agents"
+  ],
+  "overrides": {
+    "body-parser": "^2.4.0",
+    "hono": "^4.13.16",
+    "@hono/node-server": "^2.1.6",
+    "qs": "^6.16.1",
+    "fast-uri": "^3.1.9",
+    "ip-address": "^10.7.4",
+    "cross-spawn": "^7.1.0"
+  }
+}
