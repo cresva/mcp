@@ -1,5 +1,8 @@
-# Publishes cresva-mcp-server (package/) to npm with a provenance statement when
-# a GitHub release whose tag is v<version> is published.
+# STAGES cresva-mcp-server (package/) on npm with a provenance statement when a
+# GitHub release whose tag is v<version> is published. The trusted publisher
+# allows staged publishing only (owner, 2026-12-01, per npm's recommendation),
+# so nothing is live until a maintainer approves the staged version on
+# npmjs.com with a passkey (npm stage approve). Direct npm publish is refused.
 #
 # Uses npm trusted publishing (OpenID Connect): no npm token, no one-time
 # password and no repository secret. npm must list this repository and
@@ -68,5 +71,5 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Publish
-        run: npm publish --provenance --access public
+      - name: Stage for approval
+        run: npm stage publish --provenance --access public
